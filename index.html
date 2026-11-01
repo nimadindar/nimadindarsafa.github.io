@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nima Dindarsafa</title>
   <meta name="description" content="Research in trustworthy machine learning, AI safety, and data provenance. Nima Dindarsafa at the Max Planck Institute for Informatics and Saarland University.">
-  <meta name="theme-color" content="#fafaf6">
+  <meta name="theme-color" content="#101418">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=f874f4f28d6e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=a9088f625907">
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +34,12 @@
         <p class="profile-tagline">Enthusiastic AI researcher.</p>
         <p class="profile-affiliation">MPI Informatics · Saarland University<br>Saarbrücken, Germany</p>
         <div class="profile-social">
+          <a href="https://scholar.google.com/citations?user=8NAQpIMAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Nima Dindarsafa on Google Scholar" title="Google Scholar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 9l10-5 10 5-10 5-10-5z"/>
+              <path d="M6 11v6c3 3 9 3 12 0v-6M22 9v7"/>
+            </svg>
+          </a>
           <a href="mailto:nima.dindarsafa@cispa.de" aria-label="Email Nima Dindarsafa">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2"/>
@@ -53,7 +62,7 @@
       <div class="page-content">
         <section id="about">
           <h1>About me</h1>
-          <div class="about-text">
+          <div class="about-text" data-about-stream>
             <p data-key="bio.0">Hi there! I am Nima, currently pursuing a Master&#39;s degree in Data Science and Artificial Intelligence at Saarland University. I am also a Research Assistant at the Max Planck Institute for Informatics. Prior to this, I completed my Bachelor&#39;s degree in Physics.</p>
             <p data-key="bio.1">My most recent research focuses on inherently interpretable neural networks. Previously, I have done research on identifying datasets used to train large language models, as well as developing fairer methods for assessing the capabilities of these models. My main research interest focuses on explaining neural networks specifically, vision language models and developing inherently explainable models.</p>
             <p data-key="bio.2">During my Bachelor&#39;s studies, I was also interested in the intersection of machine learning methods and quantum computing. My Bachelor&#39;s thesis explored the application of Boltzmann Machines to boson sampling. This is the point I bacame interested in machine learning models which opened a new path in my research to explore these methods in more depth.</p>
@@ -104,5 +113,6 @@
   <div class="site-footer" aria-hidden="true">
     <div class="container"></div>
   </div>
+  <script src="scripts/about-stream.js" defer></script>
 </body>
 </html>

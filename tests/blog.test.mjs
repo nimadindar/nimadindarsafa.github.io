@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, cp, writeFile, readFile, rm, readdir } from 'node:fs/promises';
+import { mkdtemp, cp, writeFile, readFile, rm, readdir, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { build, parsePost } from '../scripts/build.mjs';
@@ -19,9 +19,11 @@ test('validates metadata and calendar dates with clear errors', () => {
 test('publishes Markdown, sorts posts, escapes metadata, and removes withdrawn posts', async () => {
   const root = await mkdtemp(join(tmpdir(), 'nima-blog-test-'));
   try {
-    for (const path of ['_templates', '_writing', 'content', 'images', 'index.html', 'research.html', 'resume.html', 'style.css']) {
+    for (const path of ['_templates', 'content', 'images', 'index.html', 'research.html', 'resume.html', 'style.css']) {
       await cp(resolve(path), join(root, path), { recursive: true });
     }
+    // Use only this test's posts, independently of the owner's published writing.
+    await mkdir(join(root, '_writing'));
     assert.equal(await build(root), 0);
     assert.match(await readFile(join(root, 'blog.html'), 'utf8'), /Nothing here just yet/);
     const photoVersion = html => html.match(/images\/profile\.jpg\?v=([a-f0-9]{12})/)[1];
